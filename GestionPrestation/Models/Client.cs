@@ -14,6 +14,11 @@ namespace GestionPrestation.Models
         [Key]
         public int Id { get; set; }
 
+        // 🔗 Identity relation
+        [Required]
+        public string ApplicationUserId { get; set; }
+        public ApplicationUser ApplicationUser { get; set; }
+
         [Required, StringLength(100)]
         public string Nom { get; set; } = null!;
 
@@ -23,14 +28,9 @@ namespace GestionPrestation.Models
         [Required, StringLength(20)]
         public string Telephone { get; set; } = null!;
 
-        [Required, StringLength(100)]
-        public string Email { get; set; } = null!;
-
         [StringLength(255)]
         public string? Adresse { get; set; }
 
-        [Required, StringLength(255)]
-        public string PasswordHash { get; set; } = null!;
         public DateTime DateInscription { get; set; } = DateTime.Now;
 
         [StringLength(50)]
@@ -39,4 +39,5 @@ namespace GestionPrestation.Models
         // Navigation
         public ICollection<Contrat>? Contrats { get; set; }
     }
+
 }

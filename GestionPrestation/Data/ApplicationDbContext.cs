@@ -1,8 +1,8 @@
-﻿using GestionPrestation.Models;
+using GestionPrestation.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-// Use your project's correct namespace
+
 namespace GestionPrestation.Data
 {
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityRole, string>
@@ -23,5 +23,26 @@ namespace GestionPrestation.Data
         public DbSet<Societe> Societes { get; set; }
         public DbSet<TypeDocument> TypeDocuments { get; set; }
         // --------------------------
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Client>()
+                .HasOne(c => c.ApplicationUser)
+                .WithOne(u => u.Client)
+                .HasForeignKey<Client>(c => c.ApplicationUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Prestataire>()
+                .HasOne(p => p.ApplicationUser)
+                .WithOne(u => u.Prestataire)
+                .HasForeignKey<Prestataire>(p => p.ApplicationUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Prestataire>()
+                .Property(p => p.TarifHoraire)
+                .HasColumnType("decimal(18,2)");
+        }
     }
 }

@@ -17,7 +17,7 @@ namespace GestionPrestation.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.10")
+                .HasAnnotation("ProductVersion", "9.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -109,23 +109,17 @@ namespace GestionPrestation.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<string>("ApplicationUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime>("DateInscription")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Nom")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("Prenom")
                         .IsRequired()
@@ -143,6 +137,9 @@ namespace GestionPrestation.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId")
+                        .IsUnique();
 
                     b.ToTable("Clients");
                 });
@@ -303,16 +300,15 @@ namespace GestionPrestation.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ApplicationUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime>("DateInscription")
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("Disponible")
                         .HasColumnType("bit");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Nom")
                         .IsRequired()
@@ -337,6 +333,9 @@ namespace GestionPrestation.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId")
+                        .IsUnique();
 
                     b.ToTable("Prestataires");
                 });
@@ -582,6 +581,17 @@ namespace GestionPrestation.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("GestionPrestation.Models.Client", b =>
+                {
+                    b.HasOne("GestionPrestation.Models.ApplicationUser", "ApplicationUser")
+                        .WithOne("Client")
+                        .HasForeignKey("GestionPrestation.Models.Client", "ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+                });
+
             modelBuilder.Entity("GestionPrestation.Models.Contrat", b =>
                 {
                     b.HasOne("GestionPrestation.Models.Client", "Client")
@@ -640,6 +650,17 @@ namespace GestionPrestation.Migrations
                         .IsRequired();
 
                     b.Navigation("Prestation");
+                });
+
+            modelBuilder.Entity("GestionPrestation.Models.Prestataire", b =>
+                {
+                    b.HasOne("GestionPrestation.Models.ApplicationUser", "ApplicationUser")
+                        .WithOne("Prestataire")
+                        .HasForeignKey("GestionPrestation.Models.Prestataire", "ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("GestionPrestation.Models.Prestation", b =>
@@ -710,6 +731,13 @@ namespace GestionPrestation.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("GestionPrestation.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("Client");
+
+                    b.Navigation("Prestataire");
                 });
 
             modelBuilder.Entity("GestionPrestation.Models.Client", b =>

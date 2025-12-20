@@ -1,49 +1,85 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\",
+  "WorkspaceRootPath": "C:\\Users\\dell\\source\\repos\\.net_\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\admin\\pages\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\admin\\pages\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\admin\\pages\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\admin\\pages\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\wwwroot\\css\\dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\wwwroot\\css\\dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\source\\repos\\.net_\\wwwroot\\css\\dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:wwwroot\\css\\dashboard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\prestataire\\pages\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\prestataire\\pages\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\prestataire\\pages\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\prestataire\\pages\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\build.log||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\build.log||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\client\\pages\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\client\\pages\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\client\\pages\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\client\\pages\\dashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Migrations\\20251207141621_FinalSchemaCleanup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GestionPrestation\\Migrations\\20251207141621_FinalSchemaCleanup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\areas\\identity\\data\\gestionprestationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\data\\gestionprestationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\utility\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\utility\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\gestionprestation\\gestionprestation\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|c:\\users\\dell\\source\\repos\\.net_\\gestionprestation\\areas\\identity\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEEA3700-ADD0-4559-A539-973FC8F911ED}|GestionPrestation\\GestionPrestation.csproj|solutionrelative:gestionprestation\\areas\\identity\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -59,145 +95,253 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "GestionPrestation\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T14:25:20.013Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Program.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Program.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Program.cs",
-              "RelativeToolTip": "GestionPrestation\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF8AAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T14:11:18.069Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Login.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "ViewState": "AgIAAAEAAAAAQJmZmZm5v1gAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T12:57:47.893Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "DbInitializer.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Utility\\DbInitializer.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Utility\\DbInitializer.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Utility\\DbInitializer.cs",
-              "RelativeToolTip": "GestionPrestation\\Utility\\DbInitializer.cs",
-              "ViewState": "AgIAAAcAAABAMzMzMzMjwDgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T11:52:38.154Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "ApplicationUser.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Models\\ApplicationUser.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Models\\ApplicationUser.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Models\\ApplicationUser.cs",
-              "RelativeToolTip": "GestionPrestation\\Models\\ApplicationUser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T12:41:39.875Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\appsettings.json",
-              "RelativeDocumentMoniker": "GestionPrestation\\appsettings.json",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\appsettings.json",
-              "RelativeToolTip": "GestionPrestation\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-12-07T11:18:28.28Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "GestionPrestationDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Data\\GestionPrestationDbContext.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Data\\GestionPrestationDbContext.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Data\\GestionPrestationDbContext.cs",
-              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Data\\GestionPrestationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBMAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T13:59:11.663Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "ViewState": "AgIAAA0AAAAAMzMzMzMLwEwAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-07T12:33:33.284Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "20251207141621_FinalSchemaCleanup.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Migrations\\20251207141621_FinalSchemaCleanup.cs",
-              "RelativeDocumentMoniker": "GestionPrestation\\Migrations\\20251207141621_FinalSchemaCleanup.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Migrations\\20251207141621_FinalSchemaCleanup.cs",
-              "RelativeToolTip": "GestionPrestation\\Migrations\\20251207141621_FinalSchemaCleanup.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T14:16:21.547Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
-              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
-              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
-              "ViewState": "AgIAADcAAAAAAAAAAAAAAFAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-07T12:26:29.849Z",
+              "Title": "Dashboard.css",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\wwwroot\\css\\Dashboard.css",
+              "RelativeDocumentMoniker": "GestionPrestation\\wwwroot\\css\\Dashboard.css",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\wwwroot\\css\\Dashboard.css",
+              "RelativeToolTip": "GestionPrestation\\wwwroot\\css\\Dashboard.css",
+              "ViewState": "AgIAAKAAAAAAAAAAAAAowKwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-20T14:00:51.475Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
+              "Title": "Register.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ViewState": "AgIAAJcAAAAAAAAAAAD4v5EAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T22:48:40.538Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Dashboard.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml.cs",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:24:30.662Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Prestataire\\Pages\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T13:24:35.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Dashboard.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml.cs",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml.cs",
+              "ViewState": "AgIAAAwAAACIZmZmZuY4wA8AAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:24:39.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml",
+              "ViewState": "AgIAAGkAAAAAMzMzMzMbwDcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T13:24:22.224Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Dashboard.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml.cs",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Admin\\Pages\\Dashboard.cshtml.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAQwCkAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:23:59.258Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "dashboard.css",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\wwwroot\\css\\dashboard.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\dashboard.css",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\wwwroot\\css\\dashboard.css",
+              "RelativeToolTip": "wwwroot\\css\\dashboard.css",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAowJAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-20T13:50:36.469Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "build.log",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\build.log",
+              "RelativeDocumentMoniker": "GestionPrestation\\build.log",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\build.log",
+              "RelativeToolTip": "GestionPrestation\\build.log",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQdSURBVDhPTVRpbFRVFD73zT5Ml4llIIMlKdIAURMUMVGpuIAxkghNY9BIjIlxSWr8KSGG\u002BIciaKxhmZgY\u002BkfEqCGKUpoUJDpGQse2OjVWQ6ellS7M6LRQS5nl3fue37nvTTO3OT3vbt/5zvnOHUFVY\u002B\u002Bednpq86PujMi2iSyLSNkG2ZYgpTDHt6W9oLb9re5Jd9g2VjFu9v61XSmZwP0mIoE/XGBjEJilHFMKYNjQ60oI7I0m08mOxJkjQ7g3PjyRXtCAc71/nFPK2phM9/04NjkxRwIAuMjxmJmFSOw1Y6zxXmvL7pBHBHYDNKwsY9Yg79FNb9x5wAUcHlBSZdo732kP\u002BsJz0ZqoBmMgcgFIg4Eh/LnLZ\u002BjeNRuDB185\u002Bi1YbwBjBYs89Nbq5S7gn4NSytT1fP7TUCBySAhfg80pMrslQy11yoJyN/LlYrG0rXF584fKFqvA/jb2dvyQ7vEZDIiwqliWFsD8Pk9opYf8cQPmEa7x3A5gjc0Xjy6LxRvq4oa0EEAapjSpDE\u002BxutXkZbxk\u002Bpevui99n\u002BvqPvXTS0\u002B/sD66rB6ioGYcC5c4TzDBDGtQuLvvG5qZnaJLH02TtC3U17OUjU65Mp7c9ERjc2PzTpyJaEGA6IiBw/ztrkEYhTOJ157Zl1AWxdABiwjcemXqd58G7NqbePPCQPKfB9Ztzu3csutztESMo8GjXZy6QUmnDy0hYCXUtMmUdBhgMewt2gqA00MO4LXTmb7sbH7g4MlDb18e7qvtePWwUWkPHNSeQTVT\u002BM8ufmxPZDO5L/f91iUtBgRDAGYAqEWR0vAF/BEj4A/plOrDK6gutILqQyupFt/seV4TdMxj\u002BHV9TQghJdibCMQewTTDzKmrg6a0Ulg4bVvGSZ0ytw0z4jTBktPnJ4g5UjZKSL9Jcso2xZTyoIaidRQMtcocpVgy6Xx/7/jI1Mh7hCbVvbwkiiNIRRi0ALQQt17cup8/nJJwUJzVgNywZdMSF3/tnVx1x9rj9ZGGKjBOhdGdlNif7e9C24zR8y3v4q6t66rfO7xOeejEtUHTVKlCsfyFYXg/sSzvksqsrn41VSVANmVTqnuC3toPgMdntShj2bQjiuKCwuZvzZcXFovZQrE4c7sAgy8UC44vlWaKrr\u002Bx8O9M/r/rlolg0jR8ZdPwm9JDufnJSsrCBpNo4rv3R6SSj9WE8FJYRmbk1q1SR/apKz20Lv5IsH3HiTjYrYeQ4E03j/fsWaphTirauu3\u002BtmN/Z8fnKiC6DxlEF96pJ/fnsw9uoMfvfjmMuj2Mu2E8yVmP4T3CWLqGP3dObwfDYwC4S7cLN7NbPwZlMZz1ypr\u002BRgQaTU9c6Pg6dWBICGP8aq7f\u002BYGtjLYtr9N9a1r4l1grrJm6Xj9B9lV7nWefw//qQfQ/kfLXLlPp9ggAAAAASUVORK5CYII=",
+              "WhenOpened": "2025-12-20T13:59:17.416Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "GestionPrestation\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "GestionPrestation\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-20T14:00:11.233Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Client\\Pages\\Dashboard.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA4PQwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T13:24:44.202Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Program.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Program.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Program.cs",
+              "RelativeToolTip": "GestionPrestation\\Program.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAD4vzAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T12:41:21.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Data\\DbInitializer.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "GestionPrestation\\Data\\DbInitializer.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAkwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T23:16:33.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAAAIQAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T12:32:52.943Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "GestionPrestation\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "GestionPrestation\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:29:38.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAgwJYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T22:48:37.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAuwGUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T23:24:20.975Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAAAJEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T23:04:30.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "GestionPrestation\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "RelativeToolTip": "GestionPrestation\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T22:05:21.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
               "Title": "GestionPrestation.AssemblyInfo.cs",
-              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs",
               "RelativeDocumentMoniker": "GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs",
-              "ToolTip": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs",
               "RelativeToolTip": "GestionPrestation\\obj\\Debug\\net9.0\\GestionPrestation.AssemblyInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T11:18:07.859Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-07T11:18:07.859Z"
             }
           ]
         }

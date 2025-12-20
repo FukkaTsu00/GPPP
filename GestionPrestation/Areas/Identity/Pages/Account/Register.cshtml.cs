@@ -12,16 +12,18 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
-using GestionPrestation.Models; // Ensure your custom ApplicationUser model is imported
+using GestionPrestation.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
+using GestionPrestation.Data;
 
 namespace GestionPrestation.Areas.Identity.Pages.Account
 {
+    [AllowAnonymous]
     public class RegisterModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
@@ -30,13 +32,15 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly ApplicationDbContext _context;
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            ApplicationDbContext context)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -44,10 +48,11 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _context = context;
         }
 
         [BindProperty]
-        public InputModel Input { get; set; }
+        public InputModel Input { get; set; } = new InputModel();
 
         public string ReturnUrl { get; set; }
 
@@ -55,22 +60,33 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            // --- FIX 1: ADDED FIRST NAME AND LAST NAME DEFINITIONS ---
             [Required]
-            [DataType(DataType.Text)]
+            [StringLength(100)]
             [Display(Name = "First Name")]
             public string FirstName { get; set; }
 
             [Required]
-            [DataType(DataType.Text)]
+            [StringLength(100)]
             [Display(Name = "Last Name")]
             public string LastName { get; set; }
-            // ----------------------------------------------------
 
             [Required]
             [EmailAddress]
             [Display(Name = "Email")]
             public string Email { get; set; }
+
+            [Required]
+            [Display(Name = "Account Type")]
+            public string RoleName { get; set; } = "Client";
+
+            [Required]
+            [StringLength(20)]
+            [Display(Name = "Phone Number")]
+            public string Telephone { get; set; }
+
+            [StringLength(100)]
+            [Display(Name = "Specialty")]
+            public string? Specialite { get; set; }
 
             [Required]
             [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
@@ -85,10 +101,15 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
         }
 
 
-        public async Task OnGetAsync(string returnUrl = null)
+        public async Task OnGetAsync(string returnUrl = null, string role = null)
         {
             ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
+            if (!string.IsNullOrEmpty(role))
+            {
+                Input.RoleName = role;
+            }
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
@@ -99,21 +120,59 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
             {
                 var user = CreateUser();
 
-                // --- FIX 2: ASSIGN CUSTOM FIELDS TO APPLICATION USER ---
-                user.FirstName = Input.FirstName;
-                user.LastName = Input.LastName;
-                // ----------------------------------------------------
-
-                // Set user name and email before creating the account
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
 
-                // This call saves the user to the database, including the FirstName/LastName values
+                user.FirstName = Input.FirstName;
+                user.LastName = Input.LastName;
+
                 var result = await _userManager.CreateAsync(user, Input.Password);
 
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User created a new account with password.");
+
+                    var role = Input.RoleName ?? "Client";
+                    var addRoleResult = await _userManager.AddToRoleAsync(user, role);
+                    if (!addRoleResult.Succeeded)
+                    {
+                        await _userManager.DeleteAsync(user);
+                        ModelState.AddModelError(string.Empty, "Impossible d'assigner le rôle.");
+                        return Page();
+                    }
+
+                    if (role == "Client")
+                    {
+                        var client = new Models.Client
+                        {
+                            ApplicationUserId = user.Id,
+                            Nom = Input.LastName,
+                            Prenom = Input.FirstName,
+                            Telephone = Input.Telephone,
+                        };
+                        _context.Clients.Add(client);
+                    }
+                    else if (role == "Prestataire")
+                    {
+                        if (string.IsNullOrWhiteSpace(Input.Specialite))
+                        {
+                            await _userManager.DeleteAsync(user);
+                            ModelState.AddModelError(string.Empty, "Prestataires must specify a specialty.");
+                            return Page();
+                        }
+
+                        var prestataire = new Models.Prestataire
+                        {
+                            ApplicationUserId = user.Id,
+                            Nom = Input.LastName,
+                            Prenom = Input.FirstName,
+                            Telephone = Input.Telephone,
+                            Specialite = Input.Specialite,
+                        };
+                        _context.Prestataires.Add(prestataire);
+                    }
+
+                    await _context.SaveChangesAsync();
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);

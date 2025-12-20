@@ -14,6 +14,11 @@ namespace GestionPrestation.Models
         [Key]
         public int Id { get; set; }
 
+        // 🔗 Identity relation
+        [Required]
+        public string ApplicationUserId { get; set; }
+        public ApplicationUser ApplicationUser { get; set; }
+
         [Required, StringLength(100)]
         public string Nom { get; set; } = null!;
 
@@ -22,9 +27,6 @@ namespace GestionPrestation.Models
 
         [Required, StringLength(20)]
         public string Telephone { get; set; } = null!;
-
-        [Required, StringLength(100)]
-        public string Email { get; set; } = null!;
 
         [StringLength(100)]
         public string? Specialite { get; set; }

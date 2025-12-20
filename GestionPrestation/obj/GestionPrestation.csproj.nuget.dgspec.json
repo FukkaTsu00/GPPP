@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\GestionPrestation.csproj": {}
+    "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\GestionPrestation.csproj": {}
   },
   "projects": {
-    "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\GestionPrestation.csproj": {
+    "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\GestionPrestation.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\GestionPrestation.csproj",
+        "projectUniqueName": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\GestionPrestation.csproj",
         "projectName": "GestionPrestation",
-        "projectPath": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\GestionPrestation.csproj",
+        "projectPath": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\GestionPrestation.csproj",
         "packagesPath": "C:\\Users\\dell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\dell\\source\\repos\\GestionPrestation\\GestionPrestation\\obj\\",
+        "outputPath": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -50,27 +50,35 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
-            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+            "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": {
               "target": "Package",
               "version": "[9.0.10, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.11, )"
             },
             "Microsoft.AspNetCore.Identity.UI": {
               "target": "Package",
-              "version": "[9.0.10, )"
+              "version": "[9.0.11, )"
             },
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
-              "version": "[9.0.10, )"
+              "version": "[9.0.11, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.11, )"
             },
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[9.0.10, )"
+              "version": "[9.0.11, )"
             },
             "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
               "target": "Package",
-              "version": "[9.0.0, )"
+              "version": "[9.0.11, )"
             }
           },
           "imports": [
