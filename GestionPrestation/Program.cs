@@ -19,7 +19,27 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.R
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+// Authorization Policies
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("RequireAdmin", policy => policy.RequireRole("Admin"));
+    options.AddPolicy("RequireClient", policy => policy.RequireRole("Client"));
+    options.AddPolicy("RequirePrestataire", policy => policy.RequireRole("Prestataire"));
+    options.AddPolicy("RequireCompany", policy => policy.RequireRole("Societe"));
+    options.AddPolicy("RequireAuthenticated", policy => policy.RequireAuthenticatedUser());
+});
+
 builder.Services.AddControllersWithViews();
+
+// HttpContext Accessor
+builder.Services.AddHttpContextAccessor();
+
+// Register Services
+builder.Services.AddScoped<GestionPrestation.Services.IPrestationService, GestionPrestation.Services.PrestationService>();
+builder.Services.AddScoped<GestionPrestation.Services.IUserManagementService, GestionPrestation.Services.UserManagementService>();
+builder.Services.AddScoped<GestionPrestation.Services.ICompanyService, GestionPrestation.Services.CompanyService>();
+builder.Services.AddScoped<GestionPrestation.Services.IClientService, GestionPrestation.Services.ClientService>();
+builder.Services.AddScoped<GestionPrestation.Services.IPrestataireService, GestionPrestation.Services.PrestataireService>();
 
 var app = builder.Build();
 

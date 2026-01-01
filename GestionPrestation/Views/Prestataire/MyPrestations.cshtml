@@ -1,0 +1,105 @@
+@model List<GestionPrestation.Models.Prestation>
+@{
+    ViewData["Title"] = "My Prestations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-list-check me-2"></i>My Prestations</h1>
+        <a asp-action="AvailablePrestations" class="btn btn-primary">
+            <i class="bi bi-search me-1"></i>Browse Available
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="mb-0">Assigned Prestations</h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Service</th>
+                                <th>Client</th>
+                                <th>Status</th>
+                                <th>Price</th>
+                                <th>Progress</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var prestation in Model)
+                            {
+                                <tr>
+                                    <td><strong>#@prestation.Id</strong></td>
+                                    <td>@prestation.Service?.Nom</td>
+                                    <td>@prestation.Client?.Nom @prestation.Client?.Prenom</td>
+                                    <td>
+                                        <span class="badge @GetStatusBadgeClass(prestation.Statut)">@prestation.Statut</span>
+                                    </td>
+                                    <td>@prestation.PrixFinal.ToString("C")</td>
+                                    <td>
+                                        <div class="progress" style="height: 8px; width: 100px;">
+                                            <div class="progress-bar bg-primary" style="width: @GetProgress(prestation.Statut)%"></div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a asp-action="PrestationDetails" asp-route-id="@prestation.Id" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> Manage
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="text-muted mt-3">No prestations assigned yet</p>
+                    <a asp-action="AvailablePrestations" class="btn btn-primary mt-2">
+                        <i class="bi bi-search me-1"></i>Browse Available Prestations
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Planifiée" => "bg-secondary",
+            "Assignée" => "bg-info",
+            "En cours" => "bg-primary",
+            "Terminée" => "bg-success",
+            "Validée" => "bg-success",
+            "Annulée" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+
+    int GetProgress(string status)
+    {
+        return status switch
+        {
+            "Planifiée" => 10,
+            "Assignée" => 30,
+            "En cours" => 60,
+            "Terminée" => 90,
+            "Validée" => 100,
+            _ => 0
+        };
+    }
+}
+

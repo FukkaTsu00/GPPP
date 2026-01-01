@@ -86,7 +86,19 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
 
             [StringLength(100)]
             [Display(Name = "Specialty")]
-            public string? Specialite { get; set; }
+            public string Specialite { get; set; }
+
+            [StringLength(100)]
+            [Display(Name = "Company Name")]
+            public string CompanyName { get; set; }
+
+            [StringLength(255)]
+            [Display(Name = "Company Address")]
+            public string CompanyAddress { get; set; }
+
+            [StringLength(50)]
+            [Display(Name = "Company Registration Number")]
+            public string CompanyRegistrationNumber { get; set; }
 
             [Required]
             [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
@@ -149,6 +161,9 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
                             Nom = Input.LastName,
                             Prenom = Input.FirstName,
                             Telephone = Input.Telephone,
+                            Email = Input.Email,
+                            Adresse = string.Empty,
+                            TypeClient = "Particulier"
                         };
                         _context.Clients.Add(client);
                     }
@@ -170,6 +185,25 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
                             Specialite = Input.Specialite,
                         };
                         _context.Prestataires.Add(prestataire);
+                    }
+                    else if (role == "Societe")
+                    {
+                        if (string.IsNullOrWhiteSpace(Input.CompanyName) || string.IsNullOrWhiteSpace(Input.CompanyAddress) || string.IsNullOrWhiteSpace(Input.CompanyRegistrationNumber))
+                        {
+                            await _userManager.DeleteAsync(user);
+                            ModelState.AddModelError(string.Empty, "Company name, address, and registration number are required.");
+                            return Page();
+                        }
+
+                        var societe = new Models.Societe
+                        {
+                            ApplicationUserId = user.Id,
+                            Nom = Input.CompanyName,
+                            Adresse = Input.CompanyAddress,
+                            Email = Input.Email,
+                            NumeroStringCommerce = Input.CompanyRegistrationNumber,
+                        };
+                        _context.Societes.Add(societe);
                     }
 
                     await _context.SaveChangesAsync();
@@ -193,7 +227,24 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
                     else
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
-                        return LocalRedirect(returnUrl);
+                        // Redirect to role-specific dashboard after registration
+                        if (role == "Admin")
+                        {
+                            return Redirect("/Admin/Dashboard");
+                        }
+                        else if (role == "Client")
+                        {
+                            return Redirect("/Client/Dashboard");
+                        }
+                        else if (role == "Prestataire")
+                        {
+                            return Redirect("/Prestataire/Dashboard");
+                        }
+                        else if (role == "Societe")
+                        {
+                            return Redirect("/Company/Dashboard");
+                        }
+                        return LocalRedirect(returnUrl ?? Url.Content("~/"));
                     }
                 }
                 foreach (var error in result.Errors)

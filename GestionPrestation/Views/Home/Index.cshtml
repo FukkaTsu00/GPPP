@@ -1,101 +1,440 @@
 ﻿@{
-    ViewData["Title"] = "Home - Gestion de Prestation";
+    ViewData["Title"] = "Accueil - GestionPrestation";
 }
 
 <main>
 
     <!-- Hero Section -->
-    <section class="hero-section d-flex align-items-center text-center text-white" style="min-height: 90vh; background: linear-gradient(135deg, #1f4287, #2196f3);">
+    <section class="hero-section d-flex align-items-center text-white position-relative" style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <!-- Background Pattern -->
+        <div class="hero-pattern position-absolute top-0 start-0 w-100 h-100 opacity-10"></div>
+        
+        <div class="container position-relative z-1 py-5">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <span class="badge bg-white text-primary mb-3 px-3 py-2 rounded-pill">
+                            <i class="bi bi-briefcase-fill me-2"></i>Plateforme de Gestion des Prestations
+                        </span>
+                        <h1 class="display-2 fw-bold mb-4 animate__animated animate__fadeInDown">
+                            Gérez vos prestations avec excellence
+                        </h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">
+                            La plateforme complète pour gérer les services, prestations, communication et suivi entre tous les acteurs impliqués.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap animate__animated animate__fadeInUp animate__delay-1s">
+                            <a asp-area="Identity" asp-page="/Account/Register" asp-route-role="Client" 
+                               class="btn btn-light btn-lg px-5 py-3 rounded-pill shadow-lg hover-lift">
+                                <i class="bi bi-person-badge me-2"></i>Espace Client
+                            </a>
+                            <a asp-area="Identity" asp-page="/Account/Register" asp-route-role="Prestataire" 
+                               class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill shadow-lg hover-lift">
+                                <i class="bi bi-tools me-2"></i>Espace Prestataire
+                            </a>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="row mt-5 pt-5 animate__animated animate__fadeInUp animate__delay-2s">
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="fw-bold text-white">500+</h3>
+                                    <p class="text-white-50">Prestataires</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="fw-bold text-white">1000+</h3>
+                                    <p class="text-white-50">Prestations</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="fw-bold text-white">98%</h3>
+                                    <p class="text-white-50">Satisfaction</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image animate__animated animate__fadeInRight">
+                        <div class="floating-card">
+                            <div class="card bg-white bg-opacity-10 backdrop-blur-md border-0 rounded-4 shadow-2xl">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="avatar bg-white text-primary rounded-circle me-3">
+                                            <i class="bi bi-briefcase p-2"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="text-white mb-0">Prestation en cours</h6>
+                                            <small class="text-white-50">Développement Web</small>
+                                        </div>
+                                    </div>
+                                    <div class="progress mb-3" style="height: 8px;">
+                                        <div class="progress-bar bg-white" style="width: 75%"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-white-50">
+                                        <small>Prestataire: Jean Dupont</small>
+                                        <small>75% complété</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator position-absolute bottom-0 start-50 translate-middle-x mb-4">
+            <div class="scroll-down text-white">
+                <i class="bi bi-chevron-down animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section class="py-5 bg-light">
         <div class="container py-5">
-            <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
-                Manage Services. Connect Professionals. Succeed.
-            </h1>
-            <p class="lead mb-5 animate__animated animate__fadeInUp">
-                The integrated platform for effortless service management, from contract negotiation to final payment.
-            </p>
-            <div class="d-grid gap-3 d-sm-flex justify-content-sm-center animate__animated animate__fadeInUp animate__delay-1s">
-                <a asp-area="Identity" asp-page="/Account/Register" asp-route-role="Prestataire" class="btn btn-light btn-lg px-4 shadow-sm">
-                    Become a Prestataire
-                </a>
-                <a asp-area="Identity" asp-page="/Account/Register" asp-route-role="Client" class="btn btn-outline-light btn-lg px-4 shadow-sm">
-                    Find a Service
-                </a>
+            <div class="text-center mb-5">
+                <span class="badge bg-primary mb-3 px-3 py-2 rounded-pill">Rôles</span>
+                <h2 class="display-5 fw-bold mb-3">Quatre rôles essentiels pour un système parfait</h2>
+                <p class="lead text-muted">Chaque acteur a un rôle défini pour garantir une gestion fluide des prestations</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Client -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 role-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="role-icon bg-primary bg-opacity-10 rounded-circle mx-auto mb-3">
+                                <i class="bi bi-person-badge text-primary"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Client</h3>
+                            <p class="text-muted small mb-3">Demande et consomme les services</p>
+                            <ul class="text-start small text-muted">
+                                <li>Soumettre des demandes de services</li>
+                                <li>Fournir les informations nécessaires</li>
+                                <li>Valider ou rejeter les prestations</li>
+                                <li>Donner un feedback sur la qualité</li>
+                                <li>Respecter les conditions de paiement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entreprise -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 role-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="role-icon bg-success bg-opacity-10 rounded-circle mx-auto mb-3">
+                                <i class="bi bi-building text-success"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Entreprise</h3>
+                            <p class="text-muted small mb-3">Offre et supervise les services</p>
+                            <ul class="text-start small text-muted">
+                                <li>Définir les services disponibles</li>
+                                <li>Assigner les prestations</li>
+                                <li>Fixer les prix et délais</li>
+                                <li>Surveiller la performance</li>
+                                <li>Gérer les contrats et facturation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prestataire -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 role-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="role-icon bg-warning bg-opacity-10 rounded-circle mx-auto mb-3">
+                                <i class="bi bi-tools text-warning"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Prestataire</h3>
+                            <p class="text-muted small mb-3">Exécute les prestations</p>
+                            <ul class="text-start small text-muted">
+                                <li>Accepter les prestations assignées</li>
+                                <li>Exécuter selon spécifications</li>
+                                <li>Communiquer l'avancement</li>
+                                <li>Mettre à jour le statut</li>
+                                <li>Respecter les standards de qualité</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 role-card">
+                        <div class="card-body p-4 text-center">
+                            <div class="role-icon bg-danger bg-opacity-10 rounded-circle mx-auto mb-3">
+                                <i class="bi bi-gear-fill text-danger"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Admin</h3>
+                            <p class="text-muted small mb-3">Gère et supervise le système</p>
+                            <ul class="text-start small text-muted">
+                                <li>Gérer les comptes utilisateurs</li>
+                                <li>Configurer les services</li>
+                                <li>Surveiller l'activité</li>
+                                <li>Assurer la sécurité</li>
+                                <li>Générer les rapports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="container py-5">
-        <h2 class="text-center mb-5 fw-light">Solutions for seamless service delivery</h2>
-        <div class="row text-center g-4">
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary mb-3 px-3 py-2 rounded-pill">Fonctionnalités</span>
+                <h2 class="display-5 fw-bold mb-3">Outils complets pour la gestion des prestations</h2>
+                <p class="lead text-muted">Des fonctionnalités puissantes pour chaque aspect de votre système</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 feature-card">
+                        <div class="card-body p-5 text-center">
+                            <div class="feature-icon bg-primary bg-opacity-10 rounded-circle mx-auto mb-4">
+                                <i class="bi bi-file-earmark-contract text-primary"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Gestion des Contrats</h3>
+                            <p class="text-muted">Générez, gérez et signez des contrats numériquement entre clients et prestataires.</p>
+                            <a href="#" class="btn btn-link text-primary text-decoration-none">
+                                En savoir plus <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="col-lg-4">
-                <div class="card shadow-sm h-100 p-5 border-0 rounded-4 text-center hover-card">
-                    <i class="bi bi-file-earmark-text-fill text-primary mb-3"></i>
-                    <h3 class="h5 fw-bold">Contract Automation</h3>
-                    <p class="text-muted mt-2">Generate, manage, and sign contracts digitally. Minimize paperwork and maximize compliance.</p>
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 feature-card">
+                        <div class="card-body p-5 text-center">
+                            <div class="feature-icon bg-success bg-opacity-10 rounded-circle mx-auto mb-4">
+                                <i class="bi bi-clipboard-check text-success"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Suivi des Prestations</h3>
+                            <p class="text-muted">Suivez l'avancement des prestations en temps réel avec statuts et notifications.</p>
+                            <a href="#" class="btn btn-link text-success text-decoration-none">
+                                En savoir plus <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 feature-card">
+                        <div class="card-body p-5 text-center">
+                            <div class="feature-icon bg-warning bg-opacity-10 rounded-circle mx-auto mb-4">
+                                <i class="bi bi-receipt-cutoff text-warning"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">Facturation Automatisée</h3>
+                            <p class="text-muted">Émettez des factures automatiquement et suivez les paiements des prestations.</p>
+                            <a href="#" class="btn btn-link text-warning text-decoration-none">
+                                En savoir plus <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="col-lg-4">
-                <div class="card shadow-sm h-100 p-5 border-0 rounded-4 text-center hover-card">
-                    <i class="bi bi-currency-dollar text-primary mb-3"></i>
-                    <h3 class="h5 fw-bold">Integrated Billing</h3>
-                    <p class="text-muted mt-2">Issue professional invoices (Factures) and track payments (Paiement) directly within the system.</p>
+    <!-- Process Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary mb-3 px-3 py-2 rounded-pill">Processus</span>
+                <h2 class="display-5 fw-bold mb-3">Comment ça fonctionne</h2>
+                <p class="lead text-muted">Un flux de travail simple pour une gestion efficace</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">
+                            <span>1</span>
+                        </div>
+                        <h4 class="h5 fw-bold mb-3">Demande de Service</h4>
+                        <p class="text-muted">Le client soumet une demande détaillée avec ses besoins et délais</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">
+                            <span>2</span>
+                        </div>
+                        <h4 class="h5 fw-bold mb-3">Assignation</h4>
+                        <p class="text-muted">L'entreprise assigne la prestation au prestataire le plus adapté</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">
+                            <span>3</span>
+                        </div>
+                        <h4 class="h5 fw-bold mb-3">Exécution & Suivi</h4>
+                        <p class="text-muted">Le prestataire exécute et met à jour l'avancement en temps réel</p>
+                    </div>
                 </div>
             </div>
-
-            <div class="col-lg-4">
-                <div class="card shadow-sm h-100 p-5 border-0 rounded-4 text-center hover-card">
-                    <i class="bi bi-people-fill text-primary mb-3"></i>
-                    <h3 class="h5 fw-bold">Verified Professionals</h3>
-                    <p class="text-muted mt-2">Connect only with Admin-approved Prestataires who meet our quality and background standards.</p>
-                </div>
-            </div>
-
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-primary text-white py-5 text-center">
-        <div class="container">
-            <h3 class="mb-4 fw-bold">Ready to transform your service management?</h3>
-            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg px-5 shadow-sm">
-                Get Started Today
-            </a>
+    <section class="py-5 bg-gradient text-white text-center">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-4">Prêt à optimiser votre gestion des prestations?</h2>
+                    <p class="lead mb-5">Rejoignez notre plateforme et transformez votre façon de gérer les services</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a asp-area="Identity" asp-page="/Account/Register" 
+                           class="btn btn-light btn-lg px-5 py-3 rounded-pill shadow-lg hover-lift">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Commencer Maintenant
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill shadow-lg hover-lift">
+                            <i class="bi bi-info-circle me-2"></i>En Savoir Plus
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
 </main>
 
-<!-- Custom Styles -->
+<!-- Enhanced Styles -->
 <style>
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
 
-    .hero-section h1 {
-        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    .hero-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
 
-    .card i {
-        font-size: 3rem;
-        transition: transform 0.3s ease;
+    .hero-section {
+        position: relative;
+        overflow: hidden;
     }
 
-    .hover-card:hover i {
-        transform: scale(1.2);
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
     }
 
-    .hover-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 1rem 3rem rgba(0,0,0,0.25) !important;
+    .hero-content {
+        z-index: 2;
     }
 
-    .btn-lg {
-        border-radius: 50px;
+    .hover-lift {
+        transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2) !important;
+    }
+
+    .floating-card {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .feature-card, .role-card {
+        transition: all 0.3s ease;
+        border-radius: 16px;
+    }
+
+    .feature-card:hover, .role-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon, .role-icon {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+    }
+
+    .role-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .step-number {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .bg-gradient {
+        background: var(--bg-gradient);
+    }
+
+    .scroll-indicator {
+        animation: bounce 2s infinite;
+    }
+
+    @@keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+        40% { transform: translateY(-10px) translateX(-50%); }
+        60% { transform: translateY(-5px) translateX(-50%); }
+    }
+
+    .animate-bounce {
+        animation: bounce 2s infinite;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .hero-section {
+            min-height: auto;
+            padding: 4rem 0;
+        }
+        
+        .display-2 {
+            font-size: 2.5rem;
+        }
+        
+        .hero-image {
+            margin-top: 3rem;
+        }
     }
 </style>
 
-<!-- Optional: Animate.css for subtle animations -->
+<!-- Animate.css -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />

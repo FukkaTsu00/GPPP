@@ -20,6 +20,7 @@ namespace GestionPrestation.Data
         public DbSet<Paiement> Paiements { get; set; }
         public DbSet<Prestation> Prestations { get; set; }
         public DbSet<Prestataire> Prestataires { get; set; }
+        public DbSet<Service> Services { get; set; }
         public DbSet<Societe> Societes { get; set; }
         public DbSet<TypeDocument> TypeDocuments { get; set; }
         // --------------------------
@@ -43,6 +44,18 @@ namespace GestionPrestation.Data
             modelBuilder.Entity<Prestataire>()
                 .Property(p => p.TarifHoraire)
                 .HasColumnType("decimal(18,2)");
+
+            modelBuilder.Entity<Societe>()
+                .HasOne(s => s.ApplicationUser)
+                .WithOne(u => u.Societe)
+                .HasForeignKey<Societe>(s => s.ApplicationUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Societe>()
+                .HasMany(s => s.Services)
+                .WithOne(s => s.Societe)
+                .HasForeignKey(s => s.IdSociete)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

@@ -89,25 +89,27 @@ namespace GestionPrestation.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
-
                     var user = await _userManager.FindByEmailAsync(Input.Email);
-
                     if (user != null)
                     {
-                        if (await _userManager.IsInRoleAsync(user, "Admin"))
-                        {
-                            return LocalRedirect("/Admin/Dashboard");
-                        }
-                        else if (await _userManager.IsInRoleAsync(user, "Prestataire"))
-                        {
-                            return LocalRedirect("/Prestataire/Dashboard");
-                        }
-                        else if (await _userManager.IsInRoleAsync(user, "Client"))
-                        {
-                            return LocalRedirect("/Client/Dashboard");
-                        }
+                    var roles = await _userManager.GetRolesAsync(user);
+                    if (roles.Contains("Admin"))
+                    {
+                        return Redirect("/Admin/Dashboard");
                     }
-
+                    else if (roles.Contains("Client"))
+                    {
+                        return Redirect("/Client/Dashboard");
+                    }
+                    else if (roles.Contains("Prestataire"))
+                    {
+                        return Redirect("/Prestataire/Dashboard");
+                    }
+                    else if (roles.Contains("Societe"))
+                    {
+                        return Redirect("/Company/Dashboard");
+                    }
+                    }
                     return LocalRedirect(returnUrl);
                 }
 

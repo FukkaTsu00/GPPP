@@ -1,0 +1,107 @@
+@model GestionPrestation.Models.Prestation
+@{
+    ViewData["Title"] = "Rate Prestation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-star me-2"></i>Rate Prestation #@Model.Id</h1>
+        <a asp-action="MyPrestations" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0"><i class="bi bi-star-fill me-2"></i>Your Feedback</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <h6>Service: @Model.Service?.Nom</h6>
+                        <p class="text-muted">@Model.Description</p>
+                        @if (Model.Prestataire != null)
+                        {
+                            <p class="mb-0"><strong>Prestataire:</strong> @Model.Prestataire.Nom @Model.Prestataire.Prenom</p>
+                        }
+                    </div>
+
+                    <form asp-action="RatePrestation" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Rating <span class="text-danger">*</span></label>
+                            <div class="rating-input d-flex gap-2 mb-3">
+                                <input type="radio" name="rating" value="1" id="star1" class="d-none" required>
+                                <label for="star1" class="star-label"><i class="bi bi-star fs-1"></i></label>
+                                <input type="radio" name="rating" value="2" id="star2" class="d-none">
+                                <label for="star2" class="star-label"><i class="bi bi-star fs-1"></i></label>
+                                <input type="radio" name="rating" value="3" id="star3" class="d-none">
+                                <label for="star3" class="star-label"><i class="bi bi-star fs-1"></i></label>
+                                <input type="radio" name="rating" value="4" id="star4" class="d-none">
+                                <label for="star4" class="star-label"><i class="bi bi-star fs-1"></i></label>
+                                <input type="radio" name="rating" value="5" id="star5" class="d-none">
+                                <label for="star5" class="star-label"><i class="bi bi-star fs-1"></i></label>
+                            </div>
+                            <small class="text-muted">Select a rating from 1 to 5 stars</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Your Feedback</label>
+                            <textarea name="feedback" class="form-control" rows="5" 
+                                      placeholder="Share your experience with this prestation..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="MyPrestations" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-1"></i>Submit Rating
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .star-label {
+        cursor: pointer;
+        color: #ddd;
+        transition: color 0.2s;
+    }
+    .star-label:hover,
+    .star-label:hover ~ .star-label {
+        color: #ffc107;
+    }
+    input[type="radio"]:checked ~ .star-label,
+    input[type="radio"]:checked + .star-label,
+    .rating-input:has(input[type="radio"]:checked) .star-label {
+        color: #ffc107;
+    }
+    input[type="radio"]:checked ~ .star-label {
+        color: #ddd;
+    }
+</style>
+
+<script>
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const value = parseInt(this.value);
+            document.querySelectorAll('.star-label').forEach((label, index) => {
+                if (index < value) {
+                    label.innerHTML = '<i class="bi bi-star-fill fs-1 text-warning"></i>';
+                } else {
+                    label.innerHTML = '<i class="bi bi-star fs-1"></i>';
+                }
+            });
+        });
+    });
+</script>
+

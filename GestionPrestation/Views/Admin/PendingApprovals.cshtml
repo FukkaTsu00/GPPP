@@ -1,0 +1,167 @@
+@{
+    ViewData["Title"] = "Pending Approvals";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var companies = ViewBag.Companies as List<GestionPrestation.Models.Societe> ?? new List<GestionPrestation.Models.Societe>();
+    var prestataires = ViewBag.Prestataires as List<GestionPrestation.Models.Prestataire> ?? new List<GestionPrestation.Models.Prestataire>();
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-check-circle me-2"></i>Pending Approvals</h1>
+        <a asp-action="Dashboard" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Companies -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="mb-0"><i class="bi bi-building me-2"></i>Companies Pending Approval</h5>
+        </div>
+        <div class="card-body p-0">
+            @if (companies.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Company Name</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Registration #</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var company in companies)
+                            {
+                                <tr>
+                                    <td><strong>@company.Nom</strong></td>
+                                    <td>@company.Email</td>
+                                    <td>@company.Adresse</td>
+                                    <td>@company.NumeroStringCommerce</td>
+                                    <td>
+                                        @if (company.IsApproved)
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">Pending</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!company.IsApproved)
+                                        {
+                                            <form asp-action="ApproveCompany" asp-route-id="@company.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-success">
+                                                    <i class="bi bi-check-circle me-1"></i>Approve
+                                                </button>
+                                            </form>
+                                            <form asp-action="RejectCompany" asp-route-id="@company.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger" 
+                                                        onclick="return confirm('Are you sure you want to reject this company?')">
+                                                    <i class="bi bi-x-circle me-1"></i>Reject
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Already approved</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-check-circle display-1 text-success"></i>
+                    <p class="text-muted mt-3">No companies pending approval</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Prestataires -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="mb-0"><i class="bi bi-briefcase me-2"></i>Prestataires Pending Approval</h5>
+        </div>
+        <div class="card-body p-0">
+            @if (prestataires.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Specialty</th>
+                                <th>Hourly Rate</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var prestataire in prestataires)
+                            {
+                                <tr>
+                                    <td><strong>@prestataire.Nom @prestataire.Prenom</strong></td>
+                                    <td>@prestataire.Telephone</td>
+                                    <td>@prestataire.Specialite</td>
+                                    <td>@prestataire.TarifHoraire.ToString("C")</td>
+                                    <td>
+                                        @if (prestataire.IsApproved)
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">Pending</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!prestataire.IsApproved)
+                                        {
+                                            <form asp-action="ApprovePrestataire" asp-route-id="@prestataire.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-success">
+                                                    <i class="bi bi-check-circle me-1"></i>Approve
+                                                </button>
+                                            </form>
+                                            <form asp-action="RejectPrestataire" asp-route-id="@prestataire.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('Are you sure you want to reject this prestataire?')">
+                                                    <i class="bi bi-x-circle me-1"></i>Reject
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Already approved</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-check-circle display-1 text-success"></i>
+                    <p class="text-muted mt-3">No prestataires pending approval</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

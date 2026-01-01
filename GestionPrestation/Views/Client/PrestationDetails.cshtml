@@ -1,0 +1,228 @@
+@model GestionPrestation.Models.Prestation
+@{
+    ViewData["Title"] = "Prestation Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-file-earmark-text me-2"></i>Prestation #@Model.Id</h1>
+        <a asp-action="MyPrestations" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to List
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Details</h5>
+                        <span class="badge @GetStatusBadgeClass(Model.Statut)">@Model.Statut</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Service:</dt>
+                        <dd class="col-sm-9"><strong>@Model.Service?.Nom</strong></dd>
+
+                        <dt class="col-sm-3">Description:</dt>
+                        <dd class="col-sm-9">@Model.Description</dd>
+
+                        <dt class="col-sm-3">Prestataire:</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.Prestataire != null)
+                            {
+                                <span>@Model.Prestataire.Nom @Model.Prestataire.Prenom</span>
+                                @if (!string.IsNullOrEmpty(Model.Prestataire.Specialite))
+                                {
+                                    <span class="badge bg-secondary ms-2">@Model.Prestataire.Specialite</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not assigned yet</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3">Price:</dt>
+                        <dd class="col-sm-9"><strong class="text-primary">@Model.PrixFinal.ToString("C")</strong></dd>
+
+                        <dt class="col-sm-3">Created:</dt>
+                        <dd class="col-sm-9">@Model.DateCreation.ToString("MMMM dd, yyyy")</dd>
+
+                        @if (Model.DateDebut.HasValue)
+                        {
+                            <dt class="col-sm-3">Start Date:</dt>
+                            <dd class="col-sm-9">@Model.DateDebut.Value.ToString("MMMM dd, yyyy")</dd>
+                        }
+
+                        @if (Model.DateFin.HasValue)
+                        {
+                            <dt class="col-sm-3">End Date:</dt>
+                            <dd class="col-sm-9">@Model.DateFin.Value.ToString("MMMM dd, yyyy")</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ProgressUpdates))
+            {
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Progress Updates</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            @foreach (var update in Model.ProgressUpdates.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <div class="timeline-item mb-3">
+                                    <div class="d-flex">
+                                        <div class="timeline-marker bg-primary rounded-circle me-3"></div>
+                                        <div class="flex-grow-1">
+                                            <p class="mb-0 text-muted">@update</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.PrestataireNotes))
+            {
+                <div class="card border-0 shadow-sm mt-4">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="mb-0"><i class="bi bi-sticky me-2"></i>Prestataire Notes</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0">@Model.PrestataireNotes</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Progress</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="progress-circle mb-3">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#e9ecef" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#007bff" stroke-width="8"
+                                    stroke-dasharray="@(GetProgress(Model.Statut) * 3.14159)" 
+                                    stroke-dashoffset="@(314.159 - GetProgress(Model.Statut) * 3.14159)"
+                                    transform="rotate(-90 60 60)"/>
+                        </svg>
+                        <div class="progress-text">@GetProgress(Model.Statut)%</div>
+                    </div>
+                    <p class="text-muted mb-0">Completion Status</p>
+                </div>
+            </div>
+
+            @if (Model.ClientRating.HasValue)
+            {
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="mb-0"><i class="bi bi-star me-2"></i>Your Rating</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-2">
+                            @for (int i = 0; i < Model.ClientRating.Value; i++)
+                            {
+                                <i class="bi bi-star-fill text-warning fs-3"></i>
+                            }
+                            @for (int i = Model.ClientRating.Value; i < 5; i++)
+                            {
+                                <i class="bi bi-star text-muted fs-3"></i>
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.ClientFeedback))
+                        {
+                            <p class="text-muted mb-0">@Model.ClientFeedback</p>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="mb-3">Actions</h6>
+                    @if (Model.Statut == "Planifiée" || Model.Statut == "Assignée")
+                    {
+                        <form asp-action="CancelPrestation" asp-route-id="@Model.Id" method="post" class="mb-2">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger w-100" 
+                                    onclick="return confirm('Are you sure you want to cancel this prestation?')">
+                                <i class="bi bi-x-circle me-1"></i>Cancel Prestation
+                            </button>
+                        </form>
+                    }
+                    @if (Model.Statut == "Terminée" && !Model.ClientRating.HasValue)
+                    {
+                        <a asp-action="RatePrestation" asp-route-id="@Model.Id" class="btn btn-warning w-100">
+                            <i class="bi bi-star me-1"></i>Rate & Review
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .progress-circle {
+        position: relative;
+        display: inline-block;
+    }
+    .progress-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #007bff;
+    }
+    .timeline-marker {
+        width: 12px;
+        height: 12px;
+        margin-top: 6px;
+        flex-shrink: 0;
+    }
+</style>
+
+@functions {
+    string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Planifiée" => "bg-secondary",
+            "Assignée" => "bg-info",
+            "En cours" => "bg-primary",
+            "Terminée" => "bg-success",
+            "Validée" => "bg-success",
+            "Annulée" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+
+    int GetProgress(string status)
+    {
+        return status switch
+        {
+            "Planifiée" => 10,
+            "Assignée" => 30,
+            "En cours" => 60,
+            "Terminée" => 90,
+            "Validée" => 100,
+            _ => 0
+        };
+    }
+}
+
+
+

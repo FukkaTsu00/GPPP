@@ -1,0 +1,238 @@
+@model GestionPrestation.Models.ViewModels.PrestataireDashboardViewModel
+@{
+    ViewData["Title"] = "Prestataire Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-speedometer2 me-2"></i>My Dashboard</h1>
+        <span class="badge bg-success px-3 py-2">
+            <i class="bi bi-check-circle me-1"></i>
+            @(Model.Prestataire.Disponible ? "Available" : "Unavailable")
+        </span>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm dashboard-card text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-primary bg-opacity-10 mx-auto mb-3">
+                        <i class="bi bi-hourglass-split text-primary"></i>
+                    </div>
+                    <h3 class="fw-bold text-primary mb-2">@Model.ActivePrestations.Count</h3>
+                    <p class="text-muted mb-0">Active Prestations</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm dashboard-card text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-success bg-opacity-10 mx-auto mb-3">
+                        <i class="bi bi-check-circle text-success"></i>
+                    </div>
+                    <h3 class="fw-bold text-success mb-2">@Model.CompletedServices</h3>
+                    <p class="text-muted mb-0">Completed</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm dashboard-card text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-warning bg-opacity-10 mx-auto mb-3">
+                        <i class="bi bi-bell text-warning"></i>
+                    </div>
+                    <h3 class="fw-bold text-warning mb-2">@Model.PendingServices</h3>
+                    <p class="text-muted mb-0">Available Requests</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm dashboard-card text-center bg-gradient-success text-white">
+                <div class="card-body">
+                    <div class="stat-icon bg-white bg-opacity-20 mx-auto mb-3">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">@Model.TotalRevenue.ToString("C")</h3>
+                    <p class="mb-0 opacity-75">Total Earnings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Prestations -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-hourglass-split me-2"></i>Active Prestations</h5>
+                    <a asp-action="MyPrestations" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.ActivePrestations != null && Model.ActivePrestations.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Service</th>
+                                        <th>Client</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var prestation in Model.ActivePrestations)
+                                    {
+                                        <tr>
+                                            <td>#@prestation.Id</td>
+                                            <td>@prestation.Service?.Nom</td>
+                                            <td>@prestation.Client?.Nom @prestation.Client?.Prenom</td>
+                                            <td>
+                                                <span class="badge @GetStatusBadgeClass(prestation.Statut)">@prestation.Statut</span>
+                                            </td>
+                                            <td>
+                                                <div class="progress" style="height: 8px;">
+                                                    <div class="progress-bar bg-primary" style="width: @GetProgress(prestation.Statut)%"></div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <a asp-action="PrestationDetails" asp-route-id="@prestation.Id" 
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-eye"></i> Manage
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                            <p class="text-muted mt-3">No active prestations</p>
+                            <a asp-action="AvailablePrestations" class="btn btn-primary mt-2">
+                                <i class="bi bi-search me-1"></i>Browse Available Prestations
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Factures -->
+    @if (Model.RecentFactures != null && Model.RecentFactures.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="mb-0"><i class="bi bi-receipt-cutoff me-2"></i>Recent Invoices</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Invoice #</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var facture in Model.RecentFactures)
+                                    {
+                                        <tr>
+                                            <td>@facture.NumeroFacture</td>
+                                            <td>@facture.DateEmission.ToString("MM/dd/yyyy")</td>
+                                            <td>@facture.MontantTTC.ToString("C")</td>
+                                            <td>
+                                                <span class="badge @GetInvoiceStatusBadge(facture.Statut)">@facture.Statut</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .dashboard-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 12px;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    }
+</style>
+
+@functions {
+    string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Planifiée" => "bg-secondary",
+            "Assignée" => "bg-info",
+            "En cours" => "bg-primary",
+            "Terminée" => "bg-success",
+            "Validée" => "bg-success",
+            "Annulée" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+
+    int GetProgress(string status)
+    {
+        return status switch
+        {
+            "Planifiée" => 10,
+            "Assignée" => 30,
+            "En cours" => 60,
+            "Terminée" => 90,
+            "Validée" => 100,
+            _ => 0
+        };
+    }
+
+    string GetInvoiceStatusBadge(string status)
+    {
+        return status switch
+        {
+            "Payée" => "bg-success",
+            "En attente" => "bg-warning",
+            "Retard" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+
+

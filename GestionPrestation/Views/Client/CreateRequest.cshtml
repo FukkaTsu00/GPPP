@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "Create Prestation Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var services = ViewBag.Services as List<GestionPrestation.Models.Service> ?? new List<GestionPrestation.Models.Service>();
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-plus-circle me-2"></i>Create Prestation Request</h1>
+        <a asp-action="Dashboard" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0"><i class="bi bi-file-earmark-plus me-2"></i>Request Details</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="CreateRequest" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Select Service <span class="text-danger">*</span></label>
+                            <select name="serviceId" class="form-select form-select-lg" required>
+                                <option value="">Choose a service...</option>
+                                @foreach (var service in services)
+                                {
+                                    <option value="@service.Id">
+                                        @service.Nom - @service.PrixBase.ToString("C")
+                                        @if (!string.IsNullOrEmpty(service.Categorie))
+                                        {
+                                            <text> (@service.Categorie)</text>
+                                        }
+                                    </option>
+                                }
+                            </select>
+                            @if (!services.Any())
+                            {
+                                <div class="alert alert-info mt-2">
+                                    <i class="bi bi-info-circle me-2"></i>No services available at the moment.
+                                </div>
+                            }
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Description <span class="text-danger">*</span></label>
+                            <textarea name="description" class="form-control" rows="6" 
+                                      placeholder="Please describe your requirements in detail..." required></textarea>
+                            <div class="form-text">Provide as much detail as possible to help us better understand your needs.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Dashboard" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-1"></i>Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @if (services.Any())
+            {
+                <div class="card border-0 shadow-sm mt-4">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Available Services</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            @foreach (var service in services)
+                            {
+                                <div class="col-md-6">
+                                    <div class="card h-100 border">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@service.Nom</h6>
+                                            <p class="card-text text-muted small">@service.Description</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="badge bg-primary">@service.PrixBase.ToString("C")</span>
+                                                @if (!string.IsNullOrEmpty(service.Categorie))
+                                                {
+                                                    <span class="badge bg-secondary">@service.Categorie</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+

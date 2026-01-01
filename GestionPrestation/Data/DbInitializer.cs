@@ -15,7 +15,7 @@ namespace GestionPrestation.Data
             var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
             // Roles
-            string[] roles = { "Admin", "Prestataire", "Client" };
+            string[] roles = { "Admin", "Prestataire", "Client", "Societe" };
 
             foreach (var role in roles)
             {
