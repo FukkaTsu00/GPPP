@@ -30,28 +30,44 @@ namespace GestionPrestation.Controllers
         // Dashboard
         public async Task<IActionResult> Dashboard()
         {
-            var users = await _userManagementService.GetAllUsersAsync();
-            var allPrestations = await _prestationService.GetAllPrestationsAsync();
-            
-            var model = new AdminDashboardViewModel
+            try
             {
-                TotalClients = users.Count(u => u.Roles.Contains("Client")),
-                TotalPrestataires = users.Count(u => u.Roles.Contains("Prestataire")),
-                TotalSocietes = users.Count(u => u.Roles.Contains("Societe")),
-                TotalPrestations = allPrestations.Count,
-                ActivePrestations = await _prestationService.GetActivePrestationsCountAsync(),
-                TotalRevenue = await _prestationService.GetTotalRevenueAsync(),
-                RecentPrestations = allPrestations.Take(10).ToList()
-            };
+                var users = await _userManagementService.GetAllUsersAsync();
+                var allPrestations = await _prestationService.GetAllPrestationsAsync();
+                
+                var model = new AdminDashboardViewModel
+                {
+                    TotalClients = users?.Count(u => u.Roles.Contains("Client")) ?? 0,
+                    TotalPrestataires = users?.Count(u => u.Roles.Contains("Prestataire")) ?? 0,
+                    TotalSocietes = users?.Count(u => u.Roles.Contains("Societe")) ?? 0,
+                    TotalPrestations = allPrestations?.Count ?? 0,
+                    ActivePrestations = allPrestations?.Count(p => p.Statut == PrestationStatus.EnCours || p.Statut == PrestationStatus.Assignee) ?? 0,
+                    TotalRevenue = allPrestations?.Where(p => p.Statut == PrestationStatus.Validee || p.Statut == PrestationStatus.Terminee).Sum(p => p.PrixFinal) ?? 0,
+                    RecentPrestations = allPrestations?.Take(10).ToList() ?? new List<Prestation>()
+                };
 
-            return View(model);
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading dashboard");
+                return View(new AdminDashboardViewModel()); // Return empty model on error
+            }
         }
 
         // User Management
         public async Task<IActionResult> Users()
         {
-            var users = await _userManagementService.GetAllUsersAsync();
-            return View(users);
+            try
+            {
+                var users = await _userManagementService.GetAllUsersAsync();
+                return View(users ?? new List<UserWithRoles>());
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading users");
+                return View(new List<UserWithRoles>());
+            }
         }
 
         [HttpGet]
@@ -217,19 +233,7 @@ namespace GestionPrestation.Controllers
             return RedirectToAction(nameof(PendingApprovals));
         }
 
-        // Statistics & Reports
-        public async Task<IActionResult> Statistics()
-        {
-            var statuses = await _prestationService.GetPrestationsByStatusAsync();
-            var totalRevenue = await _prestationService.GetTotalRevenueAsync();
-            var activePrestations = await _prestationService.GetActivePrestationsCountAsync();
-            
-            ViewBag.Statuses = statuses;
-            ViewBag.TotalRevenue = totalRevenue;
-            ViewBag.ActivePrestations = activePrestations;
-            return View();
-        }
-
+        
         // All Prestations View
         public async Task<IActionResult> AllPrestations()
         {

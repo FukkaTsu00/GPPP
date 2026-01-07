@@ -19,15 +19,6 @@ namespace GestionPrestation.Models.ViewModels
         public List<Facture> RecentInvoices { get; set; } = new();
     }
 
-    public class UserWithRoles
-    {
-        public ApplicationUser User { get; set; } = null!;
-        public List<string> Roles { get; set; } = new();
-        public Client? Client { get; set; }
-        public Prestataire? Prestataire { get; set; }
-        public Societe? Societe { get; set; }
-    }
-
     public class AnalyticsViewModel
     {
         public Dictionary<string, decimal> MonthlyRevenue { get; set; } = new();

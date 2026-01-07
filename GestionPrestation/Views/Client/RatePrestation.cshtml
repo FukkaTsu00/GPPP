@@ -1,67 +1,62 @@
 @model GestionPrestation.Models.Prestation
 @{
-    ViewData["Title"] = "Rate Prestation";
+    ViewData["Title"] = "Rate Your Experience";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container-fluid px-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0"><i class="bi bi-star me-2"></i>Rate Prestation #@Model.Id</h1>
-        <a asp-action="MyPrestations" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Back
-        </a>
-    </div>
-
+<div class="container-fluid px-4 py-5 bg-light-subtle" style="min-height: 100vh;">
     <div class="row">
-        <div class="col-lg-8 mx-auto">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-bottom py-3">
-                    <h5 class="mb-0"><i class="bi bi-star-fill me-2"></i>Your Feedback</h5>
+        <div class="col-lg-6 mx-auto">
+            <div class="text-center mb-5">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-3" style="width: 80px; height: 80px;">
+                    <i class="bi bi-check-all display-4"></i>
                 </div>
-                <div class="card-body p-4">
-                    <div class="mb-4">
-                        <h6>Service: @Model.Service?.Nom</h6>
-                        <p class="text-muted">@Model.Description</p>
-                        @if (Model.Prestataire != null)
-                        {
-                            <p class="mb-0"><strong>Prestataire:</strong> @Model.Prestataire.Nom @Model.Prestataire.Prenom</p>
-                        }
+                <h1 class="fw-bold text-dark">How was it?</h1>
+                <p class="text-muted px-lg-5">Your feedback helps us maintain high quality and supports our professionals. Please rate your experience with <strong>@Model.Service?.Nom</strong>.</p>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="d-flex align-items-center p-3 bg-light rounded-3 mb-5">
+                        <div class="flex-shrink-0 me-3">
+                            <i class="bi bi-info-circle-fill text-primary fs-4"></i>
+                        </div>
+                        <div class="small">
+                            <span class="d-block fw-bold">Service #@Model.Id</span>
+                            <span class="text-muted">Completed by @(Model.Prestataire?.Nom ?? "Professional") on @(Model.DateFin?.ToString("dd MMM yyyy") ?? "recently")</span>
+                        </div>
                     </div>
 
-                    <form asp-action="RatePrestation" method="post">
+                    <form asp-action="RatePrestation" method="post" id="ratingForm">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="rating" id="selectedRating" value="0" required />
 
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">Rating <span class="text-danger">*</span></label>
-                            <div class="rating-input d-flex gap-2 mb-3">
-                                <input type="radio" name="rating" value="1" id="star1" class="d-none" required>
-                                <label for="star1" class="star-label"><i class="bi bi-star fs-1"></i></label>
-                                <input type="radio" name="rating" value="2" id="star2" class="d-none">
-                                <label for="star2" class="star-label"><i class="bi bi-star fs-1"></i></label>
-                                <input type="radio" name="rating" value="3" id="star3" class="d-none">
-                                <label for="star3" class="star-label"><i class="bi bi-star fs-1"></i></label>
-                                <input type="radio" name="rating" value="4" id="star4" class="d-none">
-                                <label for="star4" class="star-label"><i class="bi bi-star fs-1"></i></label>
-                                <input type="radio" name="rating" value="5" id="star5" class="d-none">
-                                <label for="star5" class="star-label"><i class="bi bi-star fs-1"></i></label>
+                        <div class="text-center mb-5">
+                            <label class="form-label fw-bold d-block mb-3 text-uppercase tracking-wider small opacity-75">Your Rating</label>
+                            <div class="rating-stars d-flex justify-content-center gap-3">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi bi-star cursor-pointer star-item display-3" data-value="@i"></i>
+                                }
                             </div>
-                            <small class="text-muted">Select a rating from 1 to 5 stars</small>
+                            <div id="ratingText" class="mt-3 fw-bold text-primary" style="height: 24px;"></div>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">Your Feedback</label>
-                            <textarea name="feedback" class="form-control" rows="5" 
-                                      placeholder="Share your experience with this prestation..."></textarea>
+                        <div class="mb-5">
+                            <label class="form-label fw-bold mb-2">Detailed Feedback (Optional)</label>
+                            <textarea name="feedback" class="form-control border-2 bg-light bg-opacity-50 rounded-4 p-4"
+                                      rows="4" placeholder="What did you like? Anything we could improve?"></textarea>
                         </div>
 
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a asp-action="MyPrestations" class="btn btn-outline-secondary">
-                                <i class="bi bi-x-circle me-1"></i>Cancel
-                            </a>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-check-circle me-1"></i>Submit Rating
+                        <div class="d-flex flex-column gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm py-3 fw-bold">
+                                Submit Review
                             </button>
+                            <a asp-action="MyPrestations" class="btn btn-link text-muted text-decoration-none">
+                                I'll do this later
+                            </a>
                         </div>
                     </form>
                 </div>
@@ -71,37 +66,100 @@
 </div>
 
 <style>
-    .star-label {
+    .bg-light-subtle {
+        background-color: #f8fafc !important;
+    }
+
+    .cursor-pointer {
         cursor: pointer;
-        color: #ddd;
-        transition: color 0.2s;
     }
-    .star-label:hover,
-    .star-label:hover ~ .star-label {
-        color: #ffc107;
+
+    .tracking-wider {
+        letter-spacing: 0.1em;
     }
-    input[type="radio"]:checked ~ .star-label,
-    input[type="radio"]:checked + .star-label,
-    .rating-input:has(input[type="radio"]:checked) .star-label {
-        color: #ffc107;
+
+    .star-item {
+        transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        color: #e2e8f0;
     }
-    input[type="radio"]:checked ~ .star-label {
-        color: #ddd;
+
+        .star-item:hover {
+            transform: scale(1.2);
+        }
+
+        .star-item.active, .star-item.hovered {
+            color: #ffc107;
+        }
+
+    .form-control:focus {
+        background-color: #fff;
+        border-color: #0d6efd;
+        box-shadow: none;
     }
 </style>
 
-<script>
-    document.querySelectorAll('input[type="radio"]').forEach(radio => {
-        radio.addEventListener('change', function() {
-            const value = parseInt(this.value);
-            document.querySelectorAll('.star-label').forEach((label, index) => {
-                if (index < value) {
-                    label.innerHTML = '<i class="bi bi-star-fill fs-1 text-warning"></i>';
-                } else {
-                    label.innerHTML = '<i class="bi bi-star fs-1"></i>';
-                }
+@section Scripts {
+    <script>
+        const stars = document.querySelectorAll('.star-item');
+        const ratingInput = document.getElementById('selectedRating');
+        const ratingText = document.getElementById('ratingText');
+        const labels = ["", "Poor", "Fair", "Good", "Very Good", "Excellent!"];
+
+        stars.forEach(star => {
+            // Hover effect
+            star.addEventListener('mouseover', function() {
+                const val = this.dataset.value;
+                highlightStars(val, 'hovered');
+            });
+
+            star.addEventListener('mouseout', function() {
+                removeHighlight('hovered');
+            });
+
+            // Click effect
+            star.addEventListener('click', function() {
+                const val = this.dataset.value;
+                ratingInput.value = val;
+                highlightStars(val, 'active');
+                ratingText.innerText = labels[val];
+
+                // Add a small "pop" animation
+                this.style.transform = "scale(1.4)";
+                setTimeout(() => this.style.transform = "scale(1.2)", 150);
             });
         });
-    });
-</script>
 
+        function highlightStars(count, className) {
+            stars.forEach(s => {
+                if (s.dataset.value <= count) {
+                    s.classList.add(className);
+                    if(className === 'active' || className === 'hovered') {
+                        s.classList.replace('bi-star', 'bi-star-fill');
+                    }
+                } else {
+                    if(className === 'active') {
+                        s.classList.remove('active');
+                        s.classList.replace('bi-star-fill', 'bi-star');
+                    }
+                }
+            });
+        }
+
+        function removeHighlight(className) {
+            stars.forEach(s => {
+                s.classList.remove(className);
+                if (!s.classList.contains('active')) {
+                    s.classList.replace('bi-star-fill', 'bi-star');
+                }
+            });
+        }
+
+        // Form validation
+        document.getElementById('ratingForm').onsubmit = function(e) {
+            if (ratingInput.value === "0") {
+                e.preventDefault();
+                alert("Please select a star rating before submitting.");
+            }
+        };
+    </script>
+}

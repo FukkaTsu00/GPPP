@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Http;
 using GestionPrestation.Data;
@@ -39,8 +39,15 @@ namespace GestionPrestation.Services
                 var roles = await _userManager.GetRolesAsync(user);
                 var userWithRoles = new UserWithRoles
                 {
+                    Id = user.Id,
+                    FirstName = user.FirstName ?? "",
+                    LastName = user.LastName ?? "",
+                    Email = user.Email ?? "",
+                    PhoneNumber = user.PhoneNumber ?? "",
                     User = user,
-                    Roles = roles.ToList()
+                    Roles = roles.ToList(),
+                    RoleName = roles.FirstOrDefault() ?? "",
+                    IsActive = user.LockoutEnd == null || user.LockoutEnd < DateTimeOffset.UtcNow
                 };
 
                 if (roles.Contains("Client"))
@@ -52,7 +59,6 @@ namespace GestionPrestation.Services
 
                 result.Add(userWithRoles);
             }
-
             return result;
         }
 
@@ -60,12 +66,19 @@ namespace GestionPrestation.Services
         {
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null) return null;
-
+            
             var roles = await _userManager.GetRolesAsync(user);
             var userWithRoles = new UserWithRoles
             {
+                Id = user.Id,
+                FirstName = user.FirstName ?? "",
+                LastName = user.LastName ?? "",
+                Email = user.Email ?? "",
+                PhoneNumber = user.PhoneNumber ?? "",
                 User = user,
-                Roles = roles.ToList()
+                Roles = roles.ToList(),
+                RoleName = roles.FirstOrDefault() ?? "",
+                IsActive = user.LockoutEnd == null || user.LockoutEnd < DateTimeOffset.UtcNow
             };
 
             if (roles.Contains("Client"))
@@ -277,27 +290,4 @@ namespace GestionPrestation.Services
                 .ToListAsync();
         }
     }
-
-    public interface IUserManagementService
-    {
-        Task<List<UserWithRoles>> GetAllUsersAsync();
-        Task<UserWithRoles?> GetUserByIdAsync(string userId);
-        Task<bool> CreateUserAsync(ApplicationUser user, string password, string role);
-        Task<bool> UpdateUserAsync(string userId, ApplicationUser updatedUser);
-        Task<bool> DeactivateUserAsync(string userId);
-        Task<bool> ActivateUserAsync(string userId);
-        Task<bool> AssignRoleAsync(string userId, string role);
-        Task<bool> RemoveRoleAsync(string userId, string role);
-        Task<List<string>> GetUserRolesAsync(string userId);
-        Task<bool> ApproveCompanyAsync(int societeId);
-        Task<bool> RejectCompanyAsync(int societeId);
-        Task<bool> ApprovePrestataireAsync(int prestataireId);
-        Task<bool> RejectPrestataireAsync(int prestataireId);
-        Task<List<Societe>> GetPendingCompaniesAsync();
-        Task<List<Prestataire>> GetPendingPrestatairesAsync();
-    }
 }
-
-
-
-
