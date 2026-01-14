@@ -586,47 +586,11 @@
                         </a>
                     </li>
                     
-                    <li class="nav-item-modern dropdown-modern">
-                        <a href="#" class="nav-link-modern">
+                    <li class="nav-item-modern">
+                        <a href="/Home/Services" class="nav-link-modern">
                             <i class="bi bi-grid-3x3-gap"></i>
                             <span>Services</span>
-                            <i class="bi bi-chevron-down" style="font-size: 0.8rem; margin-left: 0.25rem;"></i>
                         </a>
-                        <div class="dropdown-menu-modern">
-                            <div class="dropdown-header-modern">Gestion des Entités</div>
-                            <a href="/Client/Dashboard" class="dropdown-item-modern">
-                                <i class="bi bi-people-fill"></i>
-                                <div>
-                                    <div>Clients</div>
-                                    <small style="color: var(--text-secondary); font-size: 0.8rem;">Gérer les clients</small>
-                                </div>
-                            </a>
-                            <a href="/Prestataire/Dashboard" class="dropdown-item-modern">
-                                <i class="bi bi-briefcase-fill"></i>
-                                <div>
-                                    <div>Prestataires</div>
-                                    <small style="color: var(--text-secondary); font-size: 0.8rem;">Gérer les prestataires</small>
-                                </div>
-                            </a>
-                            <a href="/Company/Dashboard" class="dropdown-item-modern">
-                                <i class="bi bi-building"></i>
-                                <div>
-                                    <div>Sociétés</div>
-                                    <small style="color: var(--text-secondary); font-size: 0.8rem;">Gérer les sociétés</small>
-                                </div>
-                            </a>
-                            @if (User.IsInRole("Admin"))
-                            {
-                                <div style="border-top: 1px solid var(--border-color); margin: 0.5rem 0;"></div>
-                                <a href="/Admin/Dashboard" class="dropdown-item-modern">
-                                    <i class="bi bi-shield-check" style="color: var(--accent-color);"></i>
-                                    <div>
-                                        <div>Administration</div>
-                                        <small style="color: var(--text-secondary); font-size: 0.8rem;">Panneau d'administration</small>
-                                    </div>
-                                </a>
-                            }
-                        </div>
                     </li>
                     
                     <li class="nav-item-modern">

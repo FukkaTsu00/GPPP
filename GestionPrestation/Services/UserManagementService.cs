@@ -187,6 +187,83 @@ namespace GestionPrestation.Services
             return true;
         }
 
+        public async Task<bool> DeleteUserAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null) return false;
+
+            try
+            {
+                // Get user roles to determine what entities to clean up
+                var userRoles = await _userManager.GetRolesAsync(user);
+                
+                // Delete associated entities based on role
+                if (userRoles.Contains("Client"))
+                {
+                    var client = await _context.Clients
+                        .Include(c => c.Contrats)
+                        .FirstOrDefaultAsync(c => c.ApplicationUserId == userId);
+                    if (client != null)
+                    {
+                        // Delete related contracts first
+                        if (client.Contrats != null)
+                        {
+                            _context.Contrats.RemoveRange(client.Contrats);
+                        }
+                        _context.Clients.Remove(client);
+                    }
+                }
+
+                if (userRoles.Contains("Prestataire"))
+                {
+                    var prestataire = await _context.Prestataires
+                        .Include(p => p.Prestations)
+                        .FirstOrDefaultAsync(p => p.ApplicationUserId == userId);
+                    if (prestataire != null)
+                    {
+                        // Delete related prestations first
+                        if (prestataire.Prestations != null)
+                        {
+                            _context.Prestations.RemoveRange(prestataire.Prestations);
+                        }
+                        _context.Prestataires.Remove(prestataire);
+                    }
+                }
+
+                if (userRoles.Contains("Societe"))
+                {
+                    var societe = await _context.Societes
+                        .Include(s => s.Services)
+                        .Include(s => s.Prestations)
+                        .FirstOrDefaultAsync(s => s.ApplicationUserId == userId);
+                    if (societe != null)
+                    {
+                        // Delete related services and prestations first
+                        if (societe.Services != null)
+                        {
+                            _context.Services.RemoveRange(societe.Services);
+                        }
+                        if (societe.Prestations != null)
+                        {
+                            _context.Prestations.RemoveRange(societe.Prestations);
+                        }
+                        _context.Societes.Remove(societe);
+                    }
+                }
+
+                await _context.SaveChangesAsync();
+
+                // Delete the user
+                var result = await _userManager.DeleteAsync(user);
+                return result.Succeeded;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting user {UserId}", userId);
+                return false;
+            }
+        }
+
         public async Task<bool> AssignRoleAsync(string userId, string role)
         {
             var user = await _userManager.FindByIdAsync(userId);

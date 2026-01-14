@@ -183,8 +183,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Prestataire\\PrestationDetails.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:43:29.05Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:43:29.05Z"
             },
             {
               "$type": "Document",
@@ -196,8 +195,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Prestataire\\AvailablePrestations.cshtml",
               "ViewState": "AgIAAJMAAAAAAAAAAAAAALsAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:42:48.935Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:42:48.935Z"
             },
             {
               "$type": "Document",
@@ -209,8 +207,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Prestataire\\MyPrestations.cshtml",
               "ViewState": "AgIAAJkAAAAAAAAAAAAAALQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:42:07.498Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:42:07.498Z"
             },
             {
               "$type": "Document",
@@ -222,8 +219,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Prestataire\\Dashboard.cshtml",
               "ViewState": "AgIAAOMAAAAAAAAAAAAAAP0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:40:41.876Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:40:41.876Z"
             },
             {
               "$type": "Document",
@@ -235,8 +231,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Client\\MyPrestations.cshtml",
               "ViewState": "AgIAAMYAAAAAAAAAAAAAAN8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:37:19.711Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:37:19.711Z"
             },
             {
               "$type": "Document",
@@ -248,8 +243,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Client\\Profile.cshtml",
               "ViewState": "AgIAAIIAAAAAAAAAAAAAAKIAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:37:10.329Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:37:10.329Z"
             },
             {
               "$type": "Document",
@@ -261,8 +255,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Client\\RatePrestation.cshtml",
               "ViewState": "AgIAAIsAAAAAAAAAAAAAAKQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:35:40.619Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:35:40.619Z"
             },
             {
               "$type": "Document",
@@ -274,8 +267,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Client\\PrestationDetails.cshtml",
               "ViewState": "AgIAAAgBAAAAAAAAAAAAACMBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:35:01.577Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:35:01.577Z"
             },
             {
               "$type": "Document",
@@ -287,8 +279,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Admin\\CreateUser.cshtml",
               "ViewState": "AgIAAGoAAAAAAAAAAAAAAIMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:20:24.249Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:20:24.249Z"
             },
             {
               "$type": "Document",
@@ -300,8 +291,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Admin\\UserDetails.cshtml",
               "ViewState": "AgIAANQAAAAAAAAAAAAAAO0AAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:19:36.344Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:19:36.344Z"
             },
             {
               "$type": "Document",
@@ -313,8 +303,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Admin\\PendingApprovals.cshtml",
               "ViewState": "AgIAALgAAAAAAAAAAAAgwNkAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:17:34.791Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:17:34.791Z"
             },
             {
               "$type": "Document",
@@ -326,8 +315,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Admin\\Users.cshtml",
               "ViewState": "AgIAAOoAAAAAAAAAAAAAAAMBAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:13:07.929Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:13:07.929Z"
             },
             {
               "$type": "Document",
@@ -339,8 +327,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Admin\\Dashboard.cshtml",
               "ViewState": "AgIAAA4BAAAAAAAAAAAAACcBAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:02:41.711Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:02:41.711Z"
             },
             {
               "$type": "Document",
@@ -364,8 +351,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Client\\CreateRequest.cshtml",
               "ViewState": "AgIAAIUAAAAAAAAAAAAAAKAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-01T02:40:10.053Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-01T02:40:10.053Z"
             },
             {
               "$type": "Document",
@@ -377,8 +363,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Admin\\EditUser.cshtml",
               "ViewState": "AgIAAGAAAAAAAAAAAAAAAHsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:20:58.283Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:20:58.283Z"
             },
             {
               "$type": "Document",
@@ -390,8 +375,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Client\\Dashboard.cshtml",
               "ViewState": "AgIAAM0AAAAAAAAAAAAgwAABAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:32:43.873Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:32:43.873Z"
             },
             {
               "$type": "Document",
@@ -403,8 +387,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAPcAAAAAAAAAAAAAABABAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:23:53.253Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:23:53.253Z"
             },
             {
               "$type": "Document",
@@ -416,8 +399,7 @@
               "RelativeToolTip": "GestionPrestation\\Views\\Company\\Dashboard.cshtml",
               "ViewState": "AgIAAJ0AAAAAAAAAAAAAALYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-07T20:27:23.817Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-07T20:27:23.817Z"
             },
             {
               "$type": "Document",
@@ -465,8 +447,7 @@
               "RelativeToolTip": "GestionPrestation\\Program.cs",
               "ViewState": "AgIAAEYAAAAAAAAAAAApwFUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-20T12:41:21.747Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-20T12:41:21.747Z"
             },
             {
               "$type": "Document",

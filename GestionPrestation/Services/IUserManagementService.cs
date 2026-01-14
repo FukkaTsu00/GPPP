@@ -11,6 +11,7 @@ namespace GestionPrestation.Services
         Task<bool> UpdateUserAsync(string id, ApplicationUser updatedUser);
         Task<bool> DeactivateUserAsync(string id);
         Task<bool> ActivateUserAsync(string id);
+        Task<bool> DeleteUserAsync(string id);
         Task<bool> AssignRoleAsync(string userId, string role);
         Task<bool> RemoveRoleAsync(string userId, string role);
         Task<List<string>> GetUserRolesAsync(string userId);

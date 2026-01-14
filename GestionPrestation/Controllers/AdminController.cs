@@ -174,6 +174,18 @@ namespace GestionPrestation.Controllers
             return RedirectToAction(nameof(UserDetails), new { id = userId });
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteUser(string id)
+        {
+            var result = await _userManagementService.DeleteUserAsync(id);
+            if (result)
+                TempData["Success"] = "User deleted successfully.";
+            else
+                TempData["Error"] = "Failed to delete user.";
+            return RedirectToAction(nameof(Users));
+        }
+
         // Approval Management
         public async Task<IActionResult> PendingApprovals()
         {

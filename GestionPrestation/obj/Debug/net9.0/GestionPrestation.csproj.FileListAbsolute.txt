@@ -442,4 +442,3 @@ C:\Users\dell\source\repos\.net_\GestionPrestation\obj\Debug\net9.0\refint\Gesti
 C:\Users\dell\source\repos\.net_\GestionPrestation\obj\Debug\net9.0\GestionPrestation.pdb
 C:\Users\dell\source\repos\.net_\GestionPrestation\obj\Debug\net9.0\GestionPrestation.genruntimeconfig.cache
 C:\Users\dell\source\repos\.net_\GestionPrestation\obj\Debug\net9.0\ref\GestionPrestation.dll
-C:\Users\dell\Source\Repos\.net_\GestionPrestation\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

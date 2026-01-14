@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "e0f/yNIBznU=",
+  "dgSpecHash": "O9JMuZfhqTg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\dell\\Source\\Repos\\.net_\\GestionPrestation\\GestionPrestation.csproj",
+  "projectFilePath": "C:\\Users\\dell\\source\\repos\\.net_\\GestionPrestation\\GestionPrestation.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\dell\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\dell\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
